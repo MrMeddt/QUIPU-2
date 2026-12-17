@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/widget_bg">
+
+    <TextView
+        android:id="@+id/w_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="QUIPU"
+        android:textColor="#EF6F6C"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.15" />
+
+    <TextView
+        android:id="@+id/w_balance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="S/ 0.00"
+        android:textColor="#F4EFE6"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:maxLines="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/w_income"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+ S/ 0.00"
+            android:textColor="#9BD8A6"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/w_expense"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:text="- S/ 0.00"
+            android:textColor="#9A9AA2"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/w_add_expense"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="+ Gasto"
+            android:textColor="#1A0F0F"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:background="@drawable/widget_btn_primary" />
+
+        <TextView
+            android:id="@+id/w_add_income"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="8dp"
+            android:gravity="center"
+            android:text="+ Ingreso"
+            android:textColor="#F4EFE6"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:background="@drawable/widget_btn_secondary" />
+    </LinearLayout>
+</LinearLayout>
