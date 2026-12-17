@@ -33,6 +33,9 @@ jobs:
         with:
           packages: "platform-tools"
 
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Install dependencies and sync Capacitor
         working-directory: Quipu-proyecto-android-v3/mi-balance-apk
         run: |
