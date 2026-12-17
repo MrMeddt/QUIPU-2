@@ -62,9 +62,6 @@ nav button.active{color:var(--acc)}
 #fab svg{width:26px;height:26px;stroke-width:2.4}
 dialog{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:26px;width:min(94%,520px);padding:20px}
 dialog::backdrop{background:#000b}
-
-dialog[open]{display:block;position:fixed;z-index:25;inset:0;margin:auto}
-dialog.sheet[open]{margin:auto auto 0;inset:auto 0 0}
 dialog.sheet{margin:auto auto 0;width:100%;max-width:560px;border-radius:26px 26px 0 0;border-bottom:0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:#0f0f11;border-radius:14px;padding:4px;gap:4px}
 .seg button{background:none;color:var(--muted);padding:10px;border-radius:11px}.seg button.on{background:var(--panel2);color:var(--text)}
@@ -159,11 +156,11 @@ h3{margin:0;font-size:17px}
  <label>Descripción (opcional)</label><input id="desc" maxlength="60" autocomplete="off" placeholder="Ej. Almuerzo con amigos">
  <label>Fecha</label>
  <div class="chips" id="sDate"></div>
- <div class="actions"><button type="button" class="danger" id="sDel" onclick="delSheet()" style="display:none;flex:0 0 auto">Eliminar</button><button type="button" class="sec" onclick="closeDlg(sheet_)">Cancelar</button><button type="submit">Guardar</button></div>
+ <div class="actions"><button type="button" class="danger" id="sDel" onclick="delSheet()" style="display:none;flex:0 0 auto">Eliminar</button><button type="button" class="sec" onclick="sheet_.close()">Cancelar</button><button type="submit">Guardar</button></div>
 </form></dialog>
 
 <dialog id="fxDialog"><form onsubmit="saveFixed(event)">
- <div class="row"><h3 id="fxTitle">Movimiento fijo</h3><button type="button" class="ghost" onclick="closeDlg(fxDialog)">✕</button></div>
+ <div class="row"><h3 id="fxTitle">Movimiento fijo</h3><button type="button" class="ghost" onclick="fxDialog.close()">✕</button></div>
  <label>Tipo</label><select id="fxType" onchange="fillFxCats()"><option value="expense">Gasto</option><option value="income">Ingreso</option></select>
  <label>Descripción</label><input id="fxDesc" required maxlength="40" placeholder="Ej. Alquiler">
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Monto (S/)</label><input id="fxAmt" type="text" inputmode="decimal" required></div><div><label>Día del mes</label><input id="fxDay" type="number" min="1" max="31" required value="1"></div></div>
@@ -171,9 +168,9 @@ h3{margin:0;font-size:17px}
  <div class="actions"><button type="button" class="danger" id="fxDel" style="display:none;flex:0 0 auto" onclick="delFixed()">Eliminar</button><button type="submit">Guardar</button></div>
 </form></dialog>
 
-<dialog id="simple"><form onsubmit="saveSimple(event)"><div class="row"><h3 id="simpleTitle"></h3><button type="button" class="ghost" onclick="closeDlg(simple)">✕</button></div><div id="simpleFields"></div><div class="actions"><button type="submit">Guardar</button></div></form></dialog>
+<dialog id="simple"><form onsubmit="saveSimple(event)"><div class="row"><h3 id="simpleTitle"></h3><button type="button" class="ghost" onclick="simple.close()">✕</button></div><div id="simpleFields"></div><div class="actions"><button type="submit">Guardar</button></div></form></dialog>
 
-<dialog id="backup"><div class="row"><h3>Copia de seguridad</h3><button class="ghost" onclick="closeDlg(backup)">✕</button></div>
+<dialog id="backup"><div class="row"><h3>Copia de seguridad</h3><button class="ghost" onclick="backup.close()">✕</button></div>
  <p class="hint">Exporta todos tus datos a un archivo y guárdalo en Drive, WhatsApp u otro lugar seguro. Si cambias de teléfono o reinstalas, impórtalo para recuperar todo.</p>
  <div class="actions"><button onclick="exportData()">Exportar</button><button class="sec" onclick="document.getElementById('importFile').click()">Importar</button></div>
  <input id="importFile" type="file" hidden onchange="importData(event)"><p class="hint" id="backupMsg"></p>
@@ -183,6 +180,8 @@ h3{margin:0;font-size:17px}
 <div id="onb"></div>
 
 <script>
+function showErr(e){try{let b=document.getElementById('err');if(!b){b=document.createElement('div');b.id='err';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#5a2f2f;color:#fff;padding:8px 12px;font-size:12px';document.body.appendChild(b)}b.textContent='Error: '+(e&&e.message||e)}catch(_){}}
+window.addEventListener('error',ev=>showErr(ev.error||ev.message));
 const $=id=>document.getElementById(id), sheet_=$('sheet');
 const KEY='quipu.v2';
 const expenseCats=['Alimentación','Transporte','Estudios','Hogar','Servicios','Salud','Gimnasio','Entretenimiento','Ropa','Suscripciones','Otros'];
@@ -214,17 +213,24 @@ function load(){
 }
 let data=load(), viewMonth=ym(), sheet=null, simpleAction=null, fxEditing=null;
 const flt={type:'all',cat:'',all:false,q:''};
-const Cap=window.Capacitor, Native=!!(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform());
-const WB=Native?Cap.registerPlugin('WidgetBridge'):null;
+const Cap=window.Capacitor;let Native=false;
+try{Native=!!(Cap&&(typeof Cap.isNativePlatform==='function'?Cap.isNativePlatform():(typeof Cap.getPlatform==='function'&&Cap.getPlatform()!=='web')))}catch(e){}
+function plug(name){
+ try{if(Cap&&typeof Cap.registerPlugin==='function')return Cap.registerPlugin(name)}catch(e){}
+ try{if(Cap&&Cap.Plugins&&Cap.Plugins[name])return Cap.Plugins[name]}catch(e){}
+ try{if(Cap&&typeof Cap.nativePromise==='function')return new Proxy({},{get:(_,m)=>m==='addListener'&&typeof Cap.nativeCallback==='function'?((ev,cb)=>Cap.nativeCallback(name,'addListener',{eventName:ev},cb)):((o)=>Cap.nativePromise(name,String(m),o||{}))})}catch(e){}
+ return null;
+}
+let WB=null;try{WB=Native?plug('WidgetBridge'):null}catch(e){}
 
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('No se pudo guardar')}safeRender();pushWidget()}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('No se pudo guardar')}render();pushWidget()}
 function txMonth(k){return data.transactions.filter(t=>mk(t.date)===k)}
 function sum(a,type){return a.filter(t=>t.type===type).reduce((s,t)=>s+Number(t.amount),0)}
 function usage(type){const u={};data.transactions.slice(-300).forEach(t=>{if(t.type===type&&!t.rid)u[t.category]=(u[t.category]||0)+1});return u}
 function sortedCats(type){const u=usage(type),base=type==='income'?incomeCats:expenseCats;return [...base].sort((a,b)=>(u[b]||0)-(u[a]||0)||base.indexOf(a)-base.indexOf(b))}
 
 /* ---------- navegación ---------- */
-function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo(0,0);safeRender()}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo(0,0);render()}
 $('prev').onclick=()=>{viewMonth=addMonths(viewMonth,-1);render()};
 $('next').onclick=()=>{viewMonth=addMonths(viewMonth,1);render()};
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
@@ -292,28 +298,14 @@ function renderStats(){
 }
 
 /* ---------- hoja rápida de movimiento ---------- */
-
-function openDlg(d){
- if(!d)return;
- try{if(typeof d.showModal==='function'&&!d.open)d.showModal();}catch(err){}
- if(!d.open){d.setAttribute('open','');d.style.display='block';}
-}
-function closeDlg(d){
- if(!d)return;
- try{if(d.open&&typeof d.close==='function')d.close();}catch(err){}
- d.removeAttribute('open');
- d.style.display='';
-}
 function openSheet(o={}){
- try{
-  if(!data||!data.setup){startOnboarding();toast('Completa la configuración inicial primero');return;}
-  const t=o.id?data.transactions.find(x=>x.id===o.id):null;
-  const type=t?t.type:(o.type||'expense');
-  sheet={id:t?t.id:null,type,category:t?t.category:(o.category||sortedCats(type)[0]),date:t?t.date:ymd(),rid:t&&t.rid};
-  $('amt').value=t?String(t.amount):'';$('desc').value=t?t.description:'';
-  $('sDel').style.display=t?'':'none';
-  paintSheet();openDlg(sheet_);setTimeout(()=>{try{$('amt').focus()}catch(e){}},80);
- }catch(err){toast('Error al abrir movimiento: '+(err&&err.message||err))}
+ if(!data.setup)return;
+ const t=o.id?data.transactions.find(x=>x.id===o.id):null;
+ const type=t?t.type:(o.type||'expense');
+ sheet={id:t?t.id:null,type,category:t?t.category:(o.category||sortedCats(type)[0]),date:t?t.date:ymd(),rid:t&&t.rid};
+ $('amt').value=t?String(t.amount):'';$('desc').value=t?t.description:'';
+ $('sDel').style.display=t?'':'none';
+ paintSheet();if(!sheet_.open)sheet_.showModal();setTimeout(()=>$('amt').focus(),60);
 }
 function setType(tp){if(sheet.type===tp)return;sheet.type=tp;sheet.category=sortedCats(tp)[0];paintSheet()}
 function paintSheet(){
@@ -323,8 +315,7 @@ function paintSheet(){
  $('sDate').innerHTML=`<button type="button" class="chip ${sheet.date===t?'on':''}" onclick="sheet.date='${t}';paintSheet()">Hoy</button><button type="button" class="chip ${sheet.date===y?'on':''}" onclick="sheet.date='${y}';paintSheet()">Ayer</button><input type="date" value="${sheet.date}" max="${t}" style="width:auto;padding:8px 10px;${other?'border-color:var(--acc)':''}" onchange="if(this.value){sheet.date=this.value;paintSheet()}">`;
 }
 function saveSheet(e){
- e.preventDefault();
- try{const a=num($('amt').value);
+ e.preventDefault();const a=num($('amt').value);
  if(!(a>0)){toast('Escribe un monto mayor a 0');$('amt').focus();return}
  const t={id:sheet.id||uid(),type:sheet.type,description:$('desc').value.trim()||sheet.category,amount:Math.round(a*100)/100,date:sheet.date,category:sheet.category};
  if(sheet.rid)t.rid=sheet.rid;
@@ -336,27 +327,26 @@ function saveSheet(e){
   if(cl&&sc>cl)msgs.push(`Superaste el límite de ${t.category}`);else if(cl&&sc>=cl*.8)msgs.push(`Vas al ${Math.round(sc/cl*100)}% de ${t.category}`);
   if(tl&&st>tl)msgs.push('Superaste tu presupuesto del mes');else if(tl&&st>=tl*.8)msgs.push(`Vas al ${Math.round(st/tl*100)}% del presupuesto`);
  }
- closeDlg(sheet_);viewMonth=mk(t.date)<=ym()?mk(t.date):viewMonth;persist();
+ sheet_.close();viewMonth=mk(t.date)<=ym()?mk(t.date):viewMonth;persist();
  toast(`${t.type==='income'?'Ingreso':'Gasto'} guardado: ${money(t.amount)}`+(msgs.length?' · '+msgs.join(' · '):''));
- }catch(err){toast('No se pudo guardar: '+(err&&err.message||err))}
 }
-function delSheet(){if(confirm('¿Eliminar este movimiento?')){data.transactions=data.transactions.filter(x=>x.id!==sheet.id);closeDlg(sheet_);persist()}}
+function delSheet(){if(confirm('¿Eliminar este movimiento?')){data.transactions=data.transactions.filter(x=>x.id!==sheet.id);sheet_.close();persist()}}
 
 /* ---------- fijos ---------- */
 function fillFxCats(sel){const c=$('fxType').value==='income'?incomeCats:expenseCats;$('fxCat').innerHTML=c.map(x=>`<option>${x}</option>`).join('');if(sel&&c.includes(sel))$('fxCat').value=sel}
 function openFixed(id){
  fxEditing=id||null;const r=id?data.recurring.find(x=>x.id===id):null;
  $('fxTitle').textContent=r?'Editar fijo':'Nuevo movimiento fijo';$('fxType').value=r?r.type:'expense';fillFxCats(r&&r.category);
- $('fxDesc').value=r?r.description:'';$('fxAmt').value=r?r.amount:'';$('fxDay').value=r?r.day:1;$('fxDel').style.display=r?'':'none';openDlg(fxDialog);
+ $('fxDesc').value=r?r.description:'';$('fxAmt').value=r?r.amount:'';$('fxDay').value=r?r.day:1;$('fxDel').style.display=r?'':'none';fxDialog.showModal();
 }
 function saveFixed(e){
  e.preventDefault();const a=num($('fxAmt').value),d=Math.min(31,Math.max(1,parseInt($('fxDay').value)||1));
  if(!(a>0)){toast('Escribe un monto');return}
  const o={type:$('fxType').value,description:$('fxDesc').value.trim(),amount:a,category:$('fxCat').value,day:d};
  if(fxEditing)data.recurring=data.recurring.map(r=>r.id===fxEditing?{...r,...o}:r);else data.recurring.push({id:uid(),last:addMonths(ym(),-1),...o});
- closeDlg(fxDialog);const n=runRecurring();persist();toast(n?`Registrado en este mes (${n})`:'Fijo guardado');
+ fxDialog.close();const n=runRecurring();persist();toast(n?`Registrado en este mes (${n})`:'Fijo guardado');
 }
-function delFixed(){if(confirm('¿Eliminar este fijo? Los movimientos ya registrados se conservan.')){data.recurring=data.recurring.filter(r=>r.id!==fxEditing);closeDlg(fxDialog);persist()}}
+function delFixed(){if(confirm('¿Eliminar este fijo? Los movimientos ya registrados se conservan.')){data.recurring=data.recurring.filter(r=>r.id!==fxEditing);fxDialog.close();persist()}}
 function runRecurring(){
  const today=ymd(),cur=today.slice(0,7);let added=0;
  data.recurring.forEach(r=>{let k=addMonths(r.last,1),g=0;
@@ -366,8 +356,8 @@ function runRecurring(){
 }
 
 /* ---------- presupuestos, metas ---------- */
-function openSimple(title,fields,action){simpleAction=action;$('simpleTitle').textContent=title;$('simpleFields').innerHTML=fields;openDlg(simple)}
-function saveSimple(e){e.preventDefault();simpleAction();closeDlg(simple);persist()}
+function openSimple(title,fields,action){simpleAction=action;$('simpleTitle').textContent=title;$('simpleFields').innerHTML=fields;simple.showModal()}
+function saveSimple(e){e.preventDefault();simpleAction();simple.close();persist()}
 function editBudget(){openSimple('Presupuesto mensual',`<label>Límite total de gastos (S/)</label><input id="sv" type="text" inputmode="decimal" value="${data.budget||''}" placeholder="Ej. 900">`,()=>data.budget=num($('sv').value))}
 function editCatBudgets(){openSimple('Límite por categoría',`<div class="hint" style="margin:0 0 4px">Deja vacío si no quieres límite. Te avisaré al llegar al 80%.</div>`+expenseCats.map((c,i)=>`<label><span class="dot" style="background:${col(c)}"></span>&nbsp; ${c}</label><input id="cb${i}" type="text" inputmode="decimal" value="${data.catBudgets[c]||''}" placeholder="Sin límite">`).join(''),()=>{expenseCats.forEach((c,i)=>{const v=num($('cb'+i).value);if(v>0)data.catBudgets[c]=v;else delete data.catBudgets[c]})})}
 function addGoal(){openSimple('Nueva meta de ahorro',`<label>Nombre</label><input id="gn" required maxlength="50" placeholder="Ej. Fondo de emergencia"><label>Objetivo (S/)</label><input id="gt" type="text" inputmode="decimal" required placeholder="Ej. 1000">`,()=>{const t=num($('gt').value);if(t>0)data.goals.push({name:$('gn').value.trim(),target:t,saved:0})})}
@@ -375,11 +365,11 @@ function contribute(i){openSimple('Aportar a '+data.goals[i].name,`<label>Monto 
 function removeGoal(i){if(confirm('¿Eliminar esta meta?')){data.goals.splice(i,1);persist()}}
 
 /* ---------- copia de seguridad ---------- */
-function openBackup(){$('backupMsg').textContent='';openDlg(backup)}
+function openBackup(){$('backupMsg').textContent='';backup.showModal()}
 async function exportData(){
  const json=JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2),name='quipu-respaldo-'+ymd()+'.json';
  try{
-  if(Native){const FS=Cap.registerPlugin('Filesystem'),SH=Cap.registerPlugin('Share');
+  if(Native){const FS=plug('Filesystem'),SH=plug('Share');if(!FS||!SH)throw new Error('Compartir no disponible');
    const r=await FS.writeFile({path:name,data:json,directory:'CACHE',encoding:'utf8'});
    await SH.share({title:'Respaldo de Quipu',text:'Respaldo de Quipu',url:r.uri,dialogTitle:'Guardar respaldo'});$('backupMsg').textContent='Elige dónde guardar el archivo (Drive, WhatsApp, Archivos…).'}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click();URL.revokeObjectURL(a.href);$('backupMsg').textContent='Copia exportada.'}
@@ -397,7 +387,7 @@ function importData(e){
 const PRESETS=[['Alquiler','Hogar',1],['Luz','Servicios',10],['Agua','Servicios',10],['Internet','Servicios',5],['Celular','Servicios',5],['Gimnasio','Gimnasio',1],['Suscripciones','Suscripciones',1],['Estudios','Estudios',1]];
 let ob=null;
 function startOnboarding(){ob={step:0,name:data.name||'',salary:'',payday:'5',fixed:PRESETS.map(p=>({name:p[0],cat:p[1],amount:'',day:String(p[2])})),budget:'',gname:'',gtarget:''};$('onb').classList.add('show');$('fab').style.display='none';paintOb()}
-function redoSetup(){closeDlg(backup);if(confirm('Se abrirá la configuración inicial. Tus movimientos no se borran; los fijos nuevos se sumarán a los actuales. ¿Continuar?'))startOnboarding()}
+function redoSetup(){backup.close();if(confirm('Se abrirá la configuración inicial. Tus movimientos no se borran; los fijos nuevos se sumarán a los actuales. ¿Continuar?'))startOnboarding()}
 function paintOb(){
  const s=ob.step,N=5,dots=`<div class="dots">${Array.from({length:N},(_,i)=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
  let body='';
@@ -423,41 +413,19 @@ function obNext(skip){
 /* ---------- widget / ciclo de vida ---------- */
 function pushWidget(){
  if(!WB)return;const cur=ym(),m=txMonth(cur),inc=sum(m,'income'),exp=sum(m,'expense');
- WB.update({balance:money(inc-exp),income:money(inc),expense:money(exp),month:monthName(cur,false)}).catch(()=>{});
+ try{Promise.resolve(WB.update({balance:money(inc-exp),income:money(inc),expense:money(exp),month:monthName(cur,false)})).catch(()=>{})}catch(e){}
 }
 async function launchAction(){
  if(!WB||!data.setup)return;
  try{const r=await WB.getLaunchAction();if(r&&(r.action==='expense'||r.action==='income')){viewMonth=ym();show('home');openSheet({type:r.action})}}catch(e){}
 }
-function resume(){viewMonth=ym();if(data.setup){const n=runRecurring();if(n)persist();else render()}launchAction()}
-if(Native){Cap.registerPlugin('App').addListener('appStateChange',s=>{if(s.isActive)resume()})}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!Native){viewMonth=ym();render()}});
-
-function safeRender(){
- try{render();}catch(e){
-  try{$('balance').textContent='S/ 0.00';$('income').textContent='S/ 0.00';$('expense').textContent='S/ 0.00';}catch(_){}
-  toast('Aviso al cargar vista: '+(e&&e.message||e));
- }
-}
-function bootApp(){
- try{
-  if(!data||!data.setup){startOnboarding();}
-  else{
-   const added=runRecurring();
-   if(added){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(_){}}
-   safeRender();
-   pushWidget();
-  }
-  launchAction();
-  if(!Native&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
- }catch(err){
-  try{if(!data||!data.setup)startOnboarding();else safeRender();}catch(_){}
-  toast('Error al iniciar: '+(err&&err.message||err));
- }
-}
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',bootApp,{once:true});}
-else{bootApp();}
-window.addEventListener('pageshow',()=>{if(data&&data.setup)safeRender();});
+function resume(){try{viewMonth=ym();if(data.setup){const n=runRecurring();if(n)persist();else render()}}catch(e){showErr(e)}launchAction();setTimeout(launchAction,500)}
+try{if(!data.setup)startOnboarding();else{if(runRecurring())persist();else{render();pushWidget()}}}catch(e){showErr(e)}
+try{if(Native){const A=plug('App');if(A&&A.addListener)Promise.resolve(A.addListener('appStateChange',st=>{if(st.isActive)resume()})).catch(()=>{})}}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
+window.quipuResume=resume;
+launchAction();setTimeout(launchAction,700);
+if(!Native&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
 </html>
