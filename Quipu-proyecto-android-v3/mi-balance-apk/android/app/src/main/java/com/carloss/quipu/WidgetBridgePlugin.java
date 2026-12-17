@@ -3,6 +3,10 @@ package com.carloss.quipu;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.view.Window;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -41,5 +45,31 @@ public class WidgetBridgePlugin extends Plugin {
         JSObject ret = new JSObject();
         ret.put("action", action);
         call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void setBars(final PluginCall call) {
+        final String color = call.getString("color", "#000000");
+        final boolean light = Boolean.TRUE.equals(call.getBoolean("light", false));
+        if (getActivity() == null) {
+            call.resolve();
+            return;
+        }
+        getActivity().runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Window w = getActivity().getWindow();
+                    int c = Color.parseColor(color);
+                    w.setStatusBarColor(c);
+                    w.setNavigationBarColor(c);
+                    WindowInsetsControllerCompat ctl = WindowCompat.getInsetsController(w, w.getDecorView());
+                    ctl.setAppearanceLightStatusBars(light);
+                    ctl.setAppearanceLightNavigationBars(light);
+                } catch (Exception ignored) {
+                }
+                call.resolve();
+            }
+        });
     }
 }
