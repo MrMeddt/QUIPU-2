@@ -34,22 +34,20 @@ jobs:
           packages: "platform-tools"
 
       - name: Install dependencies and sync Capacitor
-        working-directory: mi-balance-apk
         run: |
           npm ci
           npx cap sync android
 
       - name: Grant execute permission to gradlew
-        working-directory: mi-balance-apk
         run: chmod +x android/gradlew
 
       - name: Build APK
-        working-directory: mi-balance-apk/android
+        working-directory: android
         run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
           name: MiBalance-apk
-          path: mi-balance-apk/android/app/build/outputs/apk/debug/*.apk
+          path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
