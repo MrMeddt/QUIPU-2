@@ -1,9 +1,0 @@
-{
-	"appId": "com.carloss.quipu",
-	"appName": "Quipu",
-	"webDir": "www",
-	"backgroundColor": "#0f1512",
-	"android": {
-		"backgroundColor": "#0f1512"
-	}
-}
