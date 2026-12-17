@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#141416</color>
+    <color name="colorPrimaryDark">#141416</color>
+    <color name="colorAccent">#EF6F6C</color>
+    <color name="quipuBg">#141416</color>
+</resources>

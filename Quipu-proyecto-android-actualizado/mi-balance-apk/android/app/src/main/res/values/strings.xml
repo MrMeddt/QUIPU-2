@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Quipu</string>
+    <string name="title_activity_main">Quipu</string>
+    <string name="package_name">com.carloss.quipu</string>
+    <string name="custom_url_scheme">com.carloss.quipu</string>
+    <string name="widget_description">Saldo del mes y acceso rápido para registrar gastos e ingresos</string>
+</resources>

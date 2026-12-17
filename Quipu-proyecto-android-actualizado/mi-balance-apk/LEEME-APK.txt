@@ -1,0 +1,10 @@
+QUIPU - proyecto Android
+
+Compilar el APK: sube esta carpeta a GitHub (el workflow ya existente en
+.github/workflows/apk.yml la compila) y descarga "MiBalance-apk" desde Actions.
+
+Firma: el APK se firma con android/app/quipu.keystore (fija), asi las proximas
+versiones se instalan ENCIMA de la anterior sin borrar tus datos.
+No cambies ni borres ese archivo. Manten el repositorio privado.
+
+Widget: manten pulsado el escritorio del telefono > Widgets > Quipu.
