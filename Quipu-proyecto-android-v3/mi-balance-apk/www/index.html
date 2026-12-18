@@ -67,27 +67,36 @@ dialog[open]::backdrop{animation:fadeIn .25s ease both}dialog[open]{animation:dl
 .inline-msg{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--muted)}.inline-msg b.ok{color:var(--inc)}.inline-msg b.warn{color:var(--yellow)}.inline-msg b.red{color:var(--red)}.recipe{margin-top:10px;padding:10px 12px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.45}.recipe b{color:var(--text)}
 .gactions{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}.calcnum{font-size:36px;font-weight:800;letter-spacing:-1.2px;margin:2px 0 14px;line-height:1.1}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.tile{background:var(--panel2);border-radius:14px;padding:12px 6px;text-align:center}.tile b{display:block;font-size:14px;line-height:1.2}.tile small{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}.autofix{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.logrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}.logrow:last-child{border:0}.buyin{font-size:18px;font-weight:700;padding:13px 16px;border-radius:14px}
 
-/* ===== Vizcacha Mascota ===== */
-.vzcard{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:20px;background:var(--panel);border:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden;transition:border-color .25s,transform .12s}
-.vzcard:active{transform:scale(.985)}
-.vzcard.alert{border-color:color-mix(in srgb,var(--red) 45%,var(--line));background:radial-gradient(110% 100% at 0% 50%,var(--redbg),transparent 70%),var(--panel)}
-.vzcard.worried{border-color:color-mix(in srgb,var(--yellow) 40%,var(--line));background:radial-gradient(110% 100% at 0% 50%,var(--warnbg),transparent 70%),var(--panel)}
-.vzcard.happy{border-color:color-mix(in srgb,var(--inc) 35%,var(--line));background:radial-gradient(110% 100% at 0% 50%,var(--incbg),transparent 70%),var(--panel)}
-.vzava{width:64px;height:64px;flex:none;border-radius:18px;background:var(--panel2);display:grid;place-items:center;border:1px solid var(--line)}
-.vzbody{flex:1;min-width:0}
-.vztop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
-.vzname{font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--acc)}
-.vztag{font-size:10px;padding:2px 7px;border-radius:99px;background:var(--panel2);color:var(--muted);font-weight:600;border:1px solid var(--line)}
-.vzmsg{font-size:13.5px;line-height:1.38;color:var(--text)}
+/* ===== Vizcacha Mascota (detallada + flotante) ===== */
+#vzFloat{position:fixed;inset:0;pointer-events:none;z-index:12}
+.vzpop{position:fixed;display:flex;align-items:flex-end;gap:8px;max-width:min(90vw,330px);pointer-events:auto;transition:transform .35s cubic-bezier(.3,1.35,.4,1),opacity .25s}
+.vzpop.pos-bl{left:10px;bottom:calc(74px + env(safe-area-inset-bottom));flex-direction:row}
+.vzpop.pos-ml{left:8px;bottom:calc(190px + env(safe-area-inset-bottom));flex-direction:row}
+.vzpop.pos-mr{right:8px;bottom:calc(168px + env(safe-area-inset-bottom));flex-direction:row-reverse}
+.vzpop.pos-tr{right:10px;top:calc(66px + env(safe-area-inset-top));flex-direction:row-reverse;align-items:flex-start}
+.vzpop.mini{gap:0;max-width:none}
+.vzpop.mini .vzbub{display:none}
+.vzpop.mini .vzchar{width:54px;height:54px;opacity:.92;filter:drop-shadow(0 6px 14px #000a)}
+.vzchar{width:84px;height:84px;flex:none;cursor:pointer;filter:drop-shadow(0 10px 20px #000b);transform-origin:50% 90%;transition:transform .2s}
+.vzchar:active{transform:scale(.9)}
+.vzbub{position:relative;flex:1;min-width:150px;max-width:236px;padding:11px 13px 9px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 30px #000b;cursor:pointer}
+.vzpop.alert .vzbub{border-color:color-mix(in srgb,var(--red) 55%,var(--line));background:radial-gradient(120% 100% at 0% 0%,var(--redbg),transparent 70%),var(--panel)}
+.vzpop.worried .vzbub{border-color:color-mix(in srgb,var(--yellow) 45%,var(--line));background:radial-gradient(120% 100% at 0% 0%,var(--warnbg),transparent 70%),var(--panel)}
+.vzpop.happy .vzbub{border-color:color-mix(in srgb,var(--inc) 42%,var(--line));background:radial-gradient(120% 100% at 0% 0%,var(--incbg),transparent 70%),var(--panel)}
+.vztop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.vzname{font-size:10.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--acc)}
+.vztag{font-size:9.5px;padding:1px 6px;border-radius:99px;background:var(--panel2);color:var(--muted);font-weight:600;border:1px solid var(--line)}
+.vzcls{background:none;color:var(--muted);padding:0 2px;font-size:13px;line-height:1}
+.vzmsg{font-size:12.8px;line-height:1.36;color:var(--text)}
 .vzacts{display:flex;gap:8px;margin-top:6px;align-items:center}
-.vzmini{background:none;color:var(--muted);padding:2px 0;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
-.vz-happy svg{animation:vzBounce 2.2s ease-in-out infinite}.vz-calm svg,.vz-worried svg,.vz-sleep svg{animation:vzBreathe 3.4s ease-in-out infinite}.vz-alert svg{animation:vzShake .55s ease-in-out 2}
-.vz-pop{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
-@keyframes vzBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-3.5px)}}
-@keyframes vzBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-@keyframes vzShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2.5px) rotate(-2deg)}75%{transform:translateX(2.5px) rotate(2deg)}}
-.vzbuy{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 12px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
-.vzbuy svg{flex:none}
+.vzmini{background:none;color:var(--muted);padding:2px 0;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.vz-happy svg{animation:vzBounce 2.1s ease-in-out infinite}.vz-calm svg,.vz-worried svg,.vz-sleep svg{animation:vzBreathe 3.2s ease-in-out infinite}.vz-alert svg{animation:vzShake .5s ease-in-out 2}
+.vz-in{animation:vzPeek .42s cubic-bezier(.2,1.35,.4,1) both}
+@keyframes vzPeek{from{opacity:0;transform:scale(.68) translateY(18px)}to{opacity:1;transform:none}}
+@keyframes vzBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes vzBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035) translateY(-1px)}}
+@keyframes vzShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-2.5deg)}75%{transform:translateX(3px) rotate(2.5deg)}}
+.vzbuy{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 12px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}.vzbuy svg{flex:none}
 </style>
 </head>
 <body>
@@ -105,7 +114,7 @@ dialog[open]::backdrop{animation:fadeIn .25s ease both}dialog[open]{animation:dl
   <div class="duo"><div class="st"><span class="sic up"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span><div><span class="eyebrow">Ingresos</span><b class="pos" id="income"></b></div></div><div class="st"><span class="sic dn"><svg class="ic" viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></svg></span><div><span class="eyebrow">Gastos</span><b id="expense"></b></div></div></div>
   <div id="heroSpend"></div><div class="hint" id="pace"></div><div class="greca"></div>
  </div>
- <div id="vzBox"></div>
+
  <div class="streak" id="streak"></div><div id="hoyTocaBox"></div>
  <div class="sect"><h2>Gasto rápido</h2><button class="link" onclick="openBuySim()">¿Puedo comprar esto?</button></div><div class="chips" id="quick"></div>
  <div class="sect"><h2>Últimos 7 días</h2><span class="hint" style="margin:0" id="wkTotal"></span></div><div class="card"><div class="wk" id="week"></div><div class="wkins" id="wkIns"></div></div>
@@ -244,78 +253,86 @@ function sum(a,type){return a.filter(t=>t.type===type).reduce((s,t)=>s+Number(t.
 function usage(type){const u={};data.transactions.slice(-300).forEach(t=>{if(t.type===type&&!t.rid)u[t.category]=(u[t.category]||0)+1});return u}
 function sortedCats(type){const u=usage(type),base=type==='income'?incomeCats:expenseCats;return [...base].sort((a,b)=>(u[b]||0)-(u[a]||0)||base.indexOf(a)-base.indexOf(b))}
 
-/* ---------- Vizcacha (SVG + motor picante offline) ---------- */
-function vzSvg(mood='calm',size=52){
- const collar=mood==='alert'?'var(--red)':'var(--acc)';
- const earR=mood==='worried'?'transform="rotate(24 44 26)"':'';
- let face='';
- if(mood==='happy')face=`<path d="M25 38q4-4.5 8 0M47 38q4-4.5 8 0" fill="none" stroke="var(--vzeye)" stroke-width="2.6" stroke-linecap="round"/><path d="M35 48q5 4 10 0" fill="none" stroke="var(--vzeye)" stroke-width="2.2" stroke-linecap="round"/>`;
- else if(mood==='alert')face=`<path d="M23 32l11 4M57 32l-11 4" stroke="var(--vzeye)" stroke-width="2.4" stroke-linecap="round"/><circle cx="29" cy="40" r="3.8" fill="var(--vzeye)"/><circle cx="51" cy="40" r="3.8" fill="var(--vzeye)"/><circle cx="30" cy="39" r="1.2" fill="#fff"/><circle cx="52" cy="39" r="1.2" fill="#fff"/><ellipse cx="40" cy="50" rx="4" ry="3.2" fill="var(--vzeye)"/>`;
- else if(mood==='worried')face=`<path d="M24 35l9-2M47 33l9 2" stroke="var(--vzeye)" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="40" r="2.7" fill="var(--vzeye)"/><circle cx="51" cy="40" r="2.7" fill="var(--vzeye)"/><path d="M35 50q5-3 10 0" fill="none" stroke="var(--vzeye)" stroke-width="2.2" stroke-linecap="round"/>`;
- else if(mood==='sleep')face=`<path d="M25 40q4 3.5 8 0M47 40q4 3.5 8 0" fill="none" stroke="var(--vzeye)" stroke-width="2.2" stroke-linecap="round"/><path d="M37 49h6" stroke="var(--vzeye)" stroke-width="2" stroke-linecap="round"/><text x="58" y="20" fill="var(--muted)" font-size="11" font-weight="800">z</text><text x="65" y="13" fill="var(--muted)" font-size="8" font-weight="800">z</text>`;
- else face=`<circle cx="29" cy="39" r="2.9" fill="var(--vzeye)"/><circle cx="51" cy="39" r="2.9" fill="var(--vzeye)"/><circle cx="30" cy="38" r="1" fill="#fff"/><circle cx="52" cy="38" r="1" fill="#fff"/><path d="M34 48q6 2.2 12-1" fill="none" stroke="var(--vzeye)" stroke-width="2.2" stroke-linecap="round"/>`;
- return `<svg viewBox="0 0 80 80" width="${size}" height="${size}"><path d="M58 63c13-1 15-16 6-19-6-2-9 4-4 7" fill="none" stroke="var(--vzfur2)" stroke-width="5" stroke-linecap="round"/><ellipse cx="29" cy="18" rx="7" ry="15" transform="rotate(-14 29 18)" fill="var(--vzfur)"/><ellipse cx="29" cy="18" rx="3.5" ry="10" transform="rotate(-14 29 18)" fill="var(--vzfur2)"/><g ${earR}><ellipse cx="51" cy="18" rx="7" ry="15" transform="rotate(14 51 18)" fill="var(--vzfur)"/><ellipse cx="51" cy="18" rx="3.5" ry="10" transform="rotate(14 51 18)" fill="var(--vzfur2)"/></g><ellipse cx="40" cy="64" rx="20" ry="14" fill="var(--vzfur2)"/><ellipse cx="40" cy="41" rx="22" ry="18" fill="var(--vzfur)"/><path d="M37 44h6l-3 3.2z" fill="var(--vzeye)"/><path d="M16 44h9M15 48h10M55 44h9M55 48h10" stroke="var(--vzeye)" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>${face}<path d="M24 59q16 7 32 0" fill="none" stroke="${collar}" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="63" r="2.6" fill="${collar}"/><circle cx="40" cy="65" r="3" fill="var(--text)"/><circle cx="48" cy="63" r="2.6" fill="${collar}"/></svg>`;
+/* ---------- Vizcacha (ilustrada + flotante + motor sin filtros) ---------- */
+let _vzSeq=0,_vzPos='pos-bl',_vzTab='home',_vzMini=false,_vzHide=false;
+const VZ_POS=['pos-bl','pos-mr','pos-ml','pos-tr'];
+function vzSvg(mood='calm',size=84){
+ const id='vz'+(++_vzSeq),collar=mood==='alert'?'var(--red)':'var(--acc)';
+ const earR=mood==='worried'?'transform="rotate(26 76 44)"':'';
+ let eyes='',mouth='',fx='';
+ if(mood==='happy'){
+  eyes=`<path d="M36 58q7-8 14 0M70 58q7-8 14 0" fill="none" stroke="var(--vzeye)" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="32" cy="66" rx="6" ry="3.5" fill="#e58d82" opacity=".6"/><ellipse cx="88" cy="66" rx="6" ry="3.5" fill="#e58d82" opacity=".6"/>`;
+  mouth=`<path d="M51 74q9 9 18 0" fill="none" stroke="var(--vzeye)" stroke-width="3" stroke-linecap="round"/><path d="M56 75v4.5h4V75" fill="#fff" stroke="var(--vzeye)" stroke-width="1.2"/>`;
+  fx=`<path d="M18 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--acc)" opacity=".9"/><path d="M100 22l1.4 3.5 3.5 1.4-3.5 1.4-1.4 3.5-1.4-3.5-3.5-1.4 3.5-1.4z" fill="var(--inc)" opacity=".9"/>`;
+ }else if(mood==='alert'){
+  eyes=`<circle cx="43" cy="59" r="8" fill="#fff" stroke="var(--vzeye)" stroke-width="2.4"/><circle cx="77" cy="59" r="8" fill="#fff" stroke="var(--vzeye)" stroke-width="2.4"/><circle cx="44" cy="60" r="2.7" fill="var(--vzeye)"/><circle cx="76" cy="60" r="2.7" fill="var(--vzeye)"/><path d="M31 46l18 6M89 46l-18 6" stroke="var(--vzeye)" stroke-width="3.4" stroke-linecap="round"/>`;
+  mouth=`<ellipse cx="60" cy="77" rx="7.5" ry="6" fill="#4a1f1f" stroke="var(--vzeye)" stroke-width="2.4"/><path d="M56 73h8v2.5h-8z" fill="#fff"/>`;
+  fx=`<path d="M84 30l4 4m0-4l-4 4M86 25v3M92 31h-3" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/>`;
+ }else if(mood==='worried'){
+  eyes=`<ellipse cx="43" cy="59" rx="6.2" ry="6.8" fill="var(--vzeye)"/><ellipse cx="77" cy="59" rx="6.2" ry="6.8" fill="var(--vzeye)"/><circle cx="41" cy="57" r="2.2" fill="#fff"/><circle cx="75" cy="57" r="2.2" fill="#fff"/><path d="M33 49l15-3.5M87 49l-15-3.5" stroke="var(--vzeye)" stroke-width="2.8" stroke-linecap="round"/>`;
+  mouth=`<path d="M51 77q9-5.5 18 0" fill="none" stroke="var(--vzeye)" stroke-width="2.8" stroke-linecap="round"/>`;
+  fx=`<path d="M90 42c-2.5 4-4.5 6.8-4.5 9.2a4.5 4.5 0 0 0 9 0c0-2.4-2-5.2-4.5-9.2z" fill="#7ec8f0" opacity=".85"/>`;
+ }else if(mood==='sleep'){
+  eyes=`<path d="M36 60q7 5.5 14 0M70 60q7 5.5 14 0" fill="none" stroke="var(--vzeye)" stroke-width="3" stroke-linecap="round"/><ellipse cx="33" cy="66" rx="5" ry="2.8" fill="#e58d82" opacity=".35"/><ellipse cx="87" cy="66" rx="5" ry="2.8" fill="#e58d82" opacity=".35"/>`;
+  mouth=`<path d="M55 75h10" stroke="var(--vzeye)" stroke-width="2.5" stroke-linecap="round"/>`;
+  fx=`<text x="88" y="34" fill="var(--muted)" font-size="13" font-weight="800">Z</text><text x="97" y="23" fill="var(--muted)" font-size="9.5" font-weight="800">z</text>`;
+ }else{
+  eyes=`<ellipse cx="43" cy="58.5" rx="6.2" ry="7" fill="var(--vzeye)"/><ellipse cx="77" cy="58.5" rx="6.2" ry="7" fill="var(--vzeye)"/><circle cx="41" cy="56" r="2.3" fill="#fff"/><circle cx="75" cy="56" r="2.3" fill="#fff"/><circle cx="45.5" cy="61" r="1.1" fill="#fff" opacity=".8"/><circle cx="79.5" cy="61" r="1.1" fill="#fff" opacity=".8"/><path d="M34 48q8-3 15 0M71 48q8-5 15-1" fill="none" stroke="var(--vzeye)" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="32" cy="66" rx="5.2" ry="2.8" fill="#e58d82" opacity=".38"/><ellipse cx="88" cy="66" rx="5.2" ry="2.8" fill="#e58d82" opacity=".38"/>`;
+  mouth=`<path d="M51 74q10 3.5 19-2" fill="none" stroke="var(--vzeye)" stroke-width="2.7" stroke-linecap="round"/>`;
+ }
+ return `<svg viewBox="0 0 120 120" width="${size}" height="${size}"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--vzfur)"/><stop offset="1" stop-color="var(--vzfur2)"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2dfd4"/><stop offset="1" stop-color="#d7b6a8"/></linearGradient></defs><ellipse cx="60" cy="112" rx="34" ry="5" fill="#000" opacity=".32"/><path d="M84 96c22-2 29-25 14-33-10-5-16 6-8 12 4 3 9-1 7-4" fill="none" stroke="var(--vzfur2)" stroke-width="11" stroke-linecap="round"/><path d="M98 63c6 3 9 11 6 19" fill="none" stroke="#6c5945" stroke-width="5" stroke-linecap="round" opacity=".55"/><g transform="rotate(-14 44 26)"><ellipse cx="44" cy="24" rx="11" ry="23" fill="url(#${id}a)" stroke="#0003" stroke-width="1.2"/><ellipse cx="44" cy="25" rx="5.8" ry="16" fill="url(#${id}b)"/></g><g ${earR}><g transform="rotate(14 76 26)"><ellipse cx="76" cy="24" rx="11" ry="23" fill="url(#${id}a)" stroke="#0003" stroke-width="1.2"/><ellipse cx="76" cy="25" rx="5.8" ry="16" fill="url(#${id}b)"/></g></g><path d="M29 109c0-18 11-28 31-28s31 10 31 28z" fill="url(#${id}a)" stroke="#0003" stroke-width="1.2"/><path d="M35 87q25 11 50 0l4 16q-29 12-58 0z" fill="${collar}" opacity=".95"/><path d="M40 94l5 5 5-5 5 5 5-5 5 5 5-5 5 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="M44 92v11M60 95v13M76 92v11" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><circle cx="44" cy="104" r="3" fill="var(--text)"/><circle cx="60" cy="108" r="3.4" fill="var(--text)"/><circle cx="76" cy="104" r="3" fill="var(--text)"/><path d="M26 60c0-18 14-27 34-27s34 9 34 27c0 16-14 27-34 27S26 76 26 60z" fill="url(#${id}a)" stroke="#0003" stroke-width="1.2"/><path d="M51 34l4-7 5 5 5-6 4 8" fill="url(#${id}a)" stroke="#0003" stroke-width="1"/><path d="M28 60l-6 4 7 3-5 5 8 1M92 60l6 4-7 3 5 5-8 1" fill="var(--vzfur)" stroke="#0002" stroke-width="1"/><ellipse cx="60" cy="70" rx="17" ry="12" fill="#f7efe4" opacity=".68"/>${eyes}<path d="M54 66q6-2.5 12 0l-6 6z" fill="var(--vzeye)"/><circle cx="58" cy="67" r="1.4" fill="#fff"/><path d="M22 65q13-1 22 2M20 71q14-1 24 0M98 65q-13-1-22 2M100 71q-14-1-24 0" stroke="var(--vzeye)" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>${mouth}<ellipse cx="42" cy="108" rx="9" ry="5.5" fill="var(--vzfur)" stroke="#0003" stroke-width="1.1"/><ellipse cx="78" cy="108" rx="9" ry="5.5" fill="var(--vzfur)" stroke="#0003" stroke-width="1.1"/><path d="M40 107v3M44 107v3M76 107v3M80 107v3" stroke="#0004" stroke-width="1.2" stroke-linecap="round"/>${fx}</svg>`;
 }
-function vzBuildLines(){
- const ctx=financeContext(),pic=P().vzMode!=='chill',nm=(data.name||'').trim().split(' ')[0]||'mano';
+function vzWho(){const nm=(data.name||'').trim().split(' ')[0];const list=['causa','mano','causa','mano'];if(nm)list.push(nm);return pick(list)}
+function vzBuildLines(tab){
+ const ctx=financeContext(),pic=P().vzMode!=='chill',w=vzWho(),w2=vzWho();
  const cur=ym(),m=txMonth(cur),exp=sum(m,'expense'),lim=Number(data.budget||0),pct=lim?Math.round(exp/lim*100):0;
- const rec=[...data.transactions].filter(t=>!t.rid).sort(sortDesc)[0],si=streakInfo(),ss=savStreakInfo();
- const topG=ctx.plannedGoals[0]||ctx.activeGoals[0],behind=ctx.plannedGoals.find(g=>goalStatus(g).diff<=-1);
+ const rec=[...data.transactions].filter(t=>!t.rid).sort(sortDesc)[0],si=streakInfo();
+ const behind=ctx.plannedGoals.find(g=>goalStatus(g).diff<=-1);
  const allDone=ctx.plannedGoals.length>0&&ctx.plannedGoals.every(g=>g.mode==='auto'||goalDoneToday(g));
  const kw=rec?norm(rec.description+' '+rec.category):'',lines=[];let mood='calm';
  if(lim>0&&exp>lim){
   mood='alert';
-  lines.push(...(pic?[`Lo matamos al presupuesto, ${nm}. ${pct}% y contando. ¿Y el freno?`,`Ya te pasaste por ${money(exp-lim)}. A este ritmo terminas comiendo aire.`,`Presupuesto en coma. Pero tranquilo, el próximo mes sí... según tú.`]:[`Superaste tu presupuesto por ${money(exp-lim)}. Bajemos el ritmo esta semana.`,`Vamos al ${pct}% del límite mensual. Prioricemos solo lo necesario.`]));
+  lines.push(...(pic?[`Ya lo hiciste mierda al presupuesto, ${w}. ${pct}% y sigues gastando como huevón.`,`Te pasaste por ${money(exp-lim)}, carajo. Tu cuenta ya está con respirador artificial.`,`Presupuesto muerto. Pero "el próximo mes sí ahorro"… qué buena huevonada, ${w2}.`,`Con ${pct}% quemado, ni vendiendo un riñón cuadras este mes, causa.`]:[`Superaste tu presupuesto por ${money(exp-lim)}. Bajemos el ritmo esta semana.`,`Vamos al ${pct}% del límite mensual. Prioricemos solo lo necesario.`]));
  }else if(ctx.todayRemaining!==null&&ctx.todayRemaining<0){
   mood='alert';
-  lines.push(...(pic?[`Te quedaste en ${money(ctx.todayRemaining)} hoy. Ni un marciano, ${nm}.`,`Margen diario en rojo. Guarda el Yape un rato por tu salud.`,`Hoy ya nos comimos el presupuesto de mañana. Bien ahí, estratega.`]:[`Tu límite de hoy está en ${money(ctx.todayRemaining)}. Mañana lo recuperamos.`]));
+  lines.push(...(pic?[`${money(ctx.todayRemaining)} hoy. Ni pa' un cuates alcanzas, ${w}. Desinstala Yape por favor.`,`En rojo total, carajo. Ya te comiste la plata de mañana y de pasado.`,`Ahorita tu billetera está llorando en una esquina mientras tú te haces el pendejo.`]:[`Tu límite de hoy está en ${money(ctx.todayRemaining)}. Mañana lo recuperamos.`]));
  }else if(lim>0&&pct>=80){
   mood='worried';
-  lines.push(...(pic?[`Vamos al ${pct}% del presupuesto. Ya huelo a fin de mes misio.`,`Ojo ${nm}, queda ${money(lim-exp)}. Cada sol ahora pesa como ladrillo.`,`${pct}% gastado. Deja de decir "me lo merezco" por favor.`]:[`Vas al ${pct}% de tu presupuesto mensual. Te quedan ${money(lim-exp)}.`]));
+  lines.push(...(pic?[`${pct}% del presupuesto volado. Ya huelo ese fin de mes tragando arroz con huevo, ${w}.`,`Te queda ${money(lim-exp)}, carajo. Deja el floro de "para eso trabajo" y frena.`,`Zona de palta: ${pct}% gastado. Un gustito más y quedas aguja.`]:[`Vas al ${pct}% de tu presupuesto mensual. Te quedan ${money(lim-exp)}.`]));
  }
  if(rec&&rec.type==='expense'&&rec.date===ymd()){
   const d=esc(rec.description),a=money(rec.amount);
-  if(/delivery|rappi|pedidos|pollo|pizza|burger|hamb|sushi|chifa|chaufa|cafe|café|starbucks|aliment/.test(kw))lines.push(...(pic?[`¿${a} en ${d}? Ya eres accionista de la pollería, ${nm}.`,`Otra vez ${d} (${a}). La cocina de tu casa ya te reportó como desaparecido.`,`${a} en comida... pero pa' tu meta ahí sí no hay plata, ¿no?`]:[`Anotaste ${a} en ${d}. Cocinar en casa te da más margen para tus metas.`]));
-  else if(/uber|didi|indrive|cabify|taxi|transporte/.test(kw))lines.push(...(pic?[`${a} en ${d}. Tus piernas existen, campeón.`,`¿${d} otra vez? Ni gerente con chofer privado gasta así.`]:[`${a} en ${d}. Si puedes caminar o usar transporte público, sumas al ahorro.`]));
-  else if(/chela|trago|bar|fiesta|cine|juego|steam|play|valorant|entreten/.test(kw))lines.push(...(pic?[`${a} en ${d}. Ojalá fueras así de rápido pa' meterle al chanchito.`,`Todo bien con ${d}, pero tu bolsillo está pidiendo auxilio.`]:[`Gasto de ${a} en ${d}. Disfrútalo cuidando tu límite diario.`]));
-  else if(/zapat|ropa|polo|jean|mall|shein|temu|amazon/.test(kw))lines.push(...(pic?[`${a} en ${d}. ¿Necesidad real o puro floro de "estaba en oferta"?`,`Si estaba en oferta y no lo necesitabas, igual perdiste ${a}.`]:[`Registraste ${a} en ${d}. Recuerda la regla de las 24 horas antes de comprar.`]));
-  else if(/netflix|spotify|prime|disney|hbo|max|suscrip/.test(kw))lines.push(...(pic?[`${a} en ${d}. Ni ves todo eso pero igual haces caridad mensual.`]:[`Suscripción de ${a}. Revisa si realmente la usas este mes.`]));
+  if(/delivery|rappi|pedidos|pollo|pizza|burger|hamb|sushi|chifa|chaufa|cafe|café|starbucks|aliment/.test(kw))lines.push(...(pic?[`¿${a} en ${d}? Ya eres accionista de la pollería, mano.`,`Otra vez ${d} (${a}). El de Rappi ya te llama "padrino", causa.`,`${a} en tragar… pero pa' ahorrar te vuelves bien huevón, ¿no?`,`Tu cocina te va a denunciar por abandono, carajo. ${a} en ${d}.`]:[`Anotaste ${a} en ${d}. Cocinar en casa te da más margen para tus metas.`]));
+  else if(/uber|didi|indrive|cabify|taxi|transporte/.test(kw))lines.push(...(pic?[`${a} en ${d}. ¿Y tus piernas están de adorno o qué, ${w}?`,`Ni ministro pide tanto ${d}. Tómate combi aunque sea, causa.`,`${a} en taxi. Tu presupuesto también se fue y no vuelve.`]:[`${a} en ${d}. Si puedes caminar o usar transporte público, sumas al ahorro.`]));
+  else if(/chela|trago|bar|fiesta|cine|juego|steam|play|valorant|entreten/.test(kw))lines.push(...(pic?[`${a} en ${d}. Pa' la joda nunca te falta plata, pero pa' tu meta estás muerto.`,`Mucho ${d} (${a}), mucho webeo… y el chanchito vacío, ${w}.`,`Disfruta tus ${a} en ${d}, porque a fin de mes miras el techo cagado de hambre.`]:[`Gasto de ${a} en ${d}. Disfrútalo cuidando tu límite diario.`]));
+  else if(/zapat|ropa|polo|jean|mall|shein|temu|amazon/.test(kw))lines.push(...(pic?[`${a} en ${d}. El cuento de "estaba en oferta" es pura pendejada, ${w}.`,`Otra compra de ${d} (${a}) pa' seguir igual de misio. Qué buena inversión, campeón.`]:[`Registraste ${a} en ${d}. Recuerda la regla de las 24 horas.`]));
+  else if(/netflix|spotify|prime|disney|hbo|max|suscrip/.test(kw))lines.push(...(pic?[`${a} en ${d}. Ni ves esa mierda pero igual les regalas plata cada mes, ${w}.`]:[`Suscripción de ${a}. Revisa si realmente la usas este mes.`]));
+  else if(rec.amount>=50)lines.push(...(pic?[`Soltaste ${a} en ${d} sin asco. Ojalá así fueras pa' tu chanchito, causa.`,`${a} en ${d}. Puta qué buena excusa habrás inventado hoy.`]:[`Anotaste ${a} en ${d}. Revisa cómo queda tu margen del día.`]));
  }
- if(behind){
-  if(mood==='calm')mood='worried';const df=money(Math.abs(goalStatus(behind).diff));
-  lines.push(...(pic?[`Tu meta "${behind.name}" está atrasada por ${df}. Puro cuento nomás.`,`${behind.name} juntando telarañas. ¿Y el chanchito pa' cuándo, ${nm}?`]:[`${behind.name} va ${df} abajo del plan. Con un pequeño aporte la nivelas.`]));
- }
- if(allDone&&si.doneToday){
-  const hr=new Date().getHours();if(mood==='calm')mood=(hr>=22||hr<6)?'sleep':'happy';
-  lines.push(...(pic?[`Milagro. Hoy ataste todos tus nudos. Quién te viera, todo un empresario.`,`Ya cumpliste todo hoy, ${nm}. Cierra la app antes de que te tiente gastar.`,`Te salvaste de mis sermones hoy. Buen trabajo.`]:[`Cumpliste todas tus metas y registros de hoy. Excelente constancia.`]));
- }
- if(!si.doneToday&&mood==='calm')lines.push(...(pic?[`No has anotado nada hoy, ${nm}. ¿No gastaste o te haces el loco?`,`Si no anotas hoy pierdes tu racha de ${si.count}. Despierta pues.`]:[`Aún no registras movimientos hoy. Toma 10 segundos mantener tu racha.`]));
- if(rec&&rec.type==='income'&&rec.date===ymd())lines.push(...(pic?[`Entraron ${money(rec.amount)}. No te lo vueles en 48 horas, por favor.`,`Llegó billete. Antes de celebrar, mándale algo a tu meta.`]:[`Buen ingreso de ${money(rec.amount)}. Es buen momento para apartar una parte.`]));
- if(!ctx.hasBudget)lines.push(...(pic?[`Ni presupuesto tienes puesto y ya quieres ahorrar. Define uno en Presupuesto, mano.`]:[`Define un presupuesto mensual para que pueda avisarte tu límite diario.`]));
- if(!ctx.activeGoals.length)lines.push(...(pic?[`Cero metas activas. Así la plata se evapora sola, ${nm}.`]:[`Crea una meta en la pestaña Metas para que calculemos tu plan diario.`]));
- lines.push(...(pic?[`Tip gratis: el "estaba barato" es la estafa más cara del Perú.`,`Si te duele pagarlo dos veces, no lo necesitas. Usa "¿Puedo comprar esto?".`,`Un café diario parece nada hasta que te roba S/ 200 al mes. Matemática básica.`,`¿Ya probaste Wardaditos automático o tu Chanchito? Así ni lo piensas.`,`Regla de oro: guarda primero, gasta lo que sobra. No al revés.`]:[`Tip: automatiza un monto pequeño en Wardaditos o separa cada semana en tu Chanchito.`,`Regla de las 24 horas: espera un día antes de compras que no sean urgentes.`,`Revisar tus últimos 7 días te ayuda a encontrar gastos pequeños que suman.`]));
+ if(behind){if(mood==='calm')mood='worried';const df=money(Math.abs(goalStatus(behind).diff)),bn=esc(behind.name);lines.push(...(pic?[`"${bn}" atrasada por ${df}. Puro humo nomás, ${w}.`,`Tu meta "${bn}" agarrando polvo. ¿Cuándo carajo le metes plata?`]:[`${bn} va ${df} abajo del plan. Con un pequeño aporte la nivelas.`]))}
+ if(allDone&&si.doneToday){const hr=new Date().getHours();if(mood==='calm')mood=(hr>=22||hr<6)?'sleep':'happy';lines.push(...(pic?[`Milagro, carajo. Hoy ataste todos tus nudos. ¿Te cayó un meteorito, ${w}?`,`Cumpliste todo hoy. Cierra esta app antes de que la cagues gastando.`]:[`Cumpliste todas tus metas y registros de hoy. Excelente constancia.`]))}
+ if(!si.doneToday&&mood==='calm')lines.push(...(pic?[`Cero registros hoy, ${w}. ¿No gastaste o estás escondiendo la mierda que compraste?`,`Si hoy no anotas muere tu racha de ${si.count}. Despierta pues, causa.`]:[`Aún no registras movimientos hoy. Toma 10 segundos mantener tu racha.`]));
+ if(tab==='movements')lines.push(...(pic?[`Ahí está todo el prontuario de tus huevonadas, ${w}.`,`Scrollea bien y mira dónde mierda se te fue la plata.`]:[`Aquí ves el detalle por día para detectar gastos repetidos.`]));
+ if(tab==='budget')lines.push(...(pic?[`Acá se decide si comes bien a fin de mes o comes aire, causa.`,`Pon límites reales, no te engañes solo.`]:[`Define topes por categoría para recibir alertas al 80%.`]));
+ if(tab==='savings')lines.push(...(pic?[`Mete plata al chanchito o a Wardaditos, ${w}. De ver la pantalla no se llena.`,`Si no separas hoy, mañana te lo gastas en webadas.`]:[`Activa Warda fijo o pasa cada semana a tu Alcancía.`]));
+ if(tab==='stats')lines.push(...(pic?[`Mira esos gráficos y siente un poquito de vergüenza sana, ${w}.`,`Los números no mienten, tú sí cuando dices "no gasto mucho".`]:[`Compara tus meses para ver cómo mejora tu ahorro.`]));
+ if(rec&&rec.type==='income'&&rec.date===ymd())lines.push(...(pic?[`Cayeron ${money(rec.amount)}. No te vueles la plata en 48 horas creyéndote Rockefeller, ${w}.`]:[`Buen ingreso de ${money(rec.amount)}. Aparta una parte antes de gastar.`]));
+ if(!ctx.hasBudget)lines.push(...(pic?[`Sin presupuesto y queriendo ahorrar. Así vas a ciegas, ${w}. Ármalo en Presupuesto.`]:[`Define un presupuesto mensual para calcular tu límite diario.`]));
+ if(!ctx.activeGoals.length)lines.push(...(pic?[`Cero metas. La plata sin nombre se va en cualquier pendejada, ${w}.`]:[`Crea una meta para calcular tu plan diario.`]));
+ lines.push(...(pic?[`El "estaba barato" es la estafa más vieja del Perú. No seas sano, ${w}.`,`Un café "chiquito" diario te roba S/ 200 al mes. Matemática básica, causa.`,`Yo soy Vizcacha, no tu cajero. Cuando estés misio no me llores.`]:[`Tip: automatiza un monto en Wardaditos o separa cada semana en tu Chanchito.`,`Espera 24 horas antes de compras impulsivas.`]));
  return {mood,lines,modeLabel:pic?'Sin filtro':'Chill'};
 }
 function renderVz(){
- const el=$('vzBox');if(!el)return;if(!P().vzShow){el.innerHTML='';return}
- const st=vzBuildLines();const msg=st.lines[vzIdx%st.lines.length];vzLast=msg;
- el.innerHTML=`<div class="vzcard ${st.mood}" onclick="nextVz()"><div class="vzava vz-${st.mood}">${vzSvg(st.mood,54)}</div><div class="vzbody"><div class="vztop"><span class="vzname">Vizcacha</span><span class="vztag">${st.modeLabel}</span></div><div class="vzmsg">${msg}</div><div class="vzacts"><button type="button" class="vzmini" onclick="event.stopPropagation();nextVz()">Otra frase</button><span style="color:var(--line)">·</span><button type="button" class="vzmini" onclick="event.stopPropagation();shareVz()">${svgShare(11)} Compartir</button></div></div></div>`;
+ const el=$('vzFloat');if(!el)return;if(!P().vzShow){el.innerHTML='';return}
+ const act=document.querySelector('.screen.active'),tab=act?act.id:'home';
+ if(tab!==_vzTab){_vzTab=tab;vzIdx=0;const opts=VZ_POS.filter(p=>p!==_vzPos);_vzPos=pick(opts);_vzHide=false}
+ const st=vzBuildLines(tab),msg=st.lines[vzIdx%st.lines.length];vzLast=msg;
+ el.innerHTML=`<div class="vzpop ${_vzPos} ${st.mood} ${_vzMini?'mini':''} vz-in"><div class="vzchar vz-${st.mood}" onclick="${_vzMini?'toggleVzMini()':'nextVz()'}">${vzSvg(st.mood,84)}</div><div class="vzbub" onclick="nextVz()"><div class="vztop"><span class="vzname">Vizcacha</span><span style="display:flex;align-items:center;gap:6px"><span class="vztag">${st.modeLabel}</span><button type="button" class="vzcls" onclick="event.stopPropagation();toggleVzMini()" aria-label="Minimizar">✕</button></span></div><div class="vzmsg">${msg}</div><div class="vzacts"><button type="button" class="vzmini" onclick="event.stopPropagation();nextVz()">Otra · mover</button><span style="color:var(--line)">·</span><button type="button" class="vzmini" onclick="event.stopPropagation();shareVz()">${svgShare(11)} Compartir</button></div></div></div>`;
 }
-function nextVz(){vzIdx++;renderVz();const a=document.querySelector('.vzava');if(a){a.classList.remove('vz-pop');void a.offsetWidth;a.classList.add('vz-pop')}}
-async function shareVz(){
- const txt=`Vizcacha en Quipu me dijo: "${vzLast.replace(/<[^>]+>/g,'')}"`;
- try{
-  if(Native){const SH=plug('Share');if(SH){await SH.share({title:'Vizcacha · Quipu',text:txt,dialogTitle:'Compartir frase'});return}}
-  if(navigator.share){await navigator.share({title:'Vizcacha · Quipu',text:txt});return}
-  if(navigator.clipboard){await navigator.clipboard.writeText(txt);toast('Frase copiada para pegar')}
- }catch(e){}
-}
-function vzBuyText(cls,cost,topG,delay){
- const pic=P().vzMode!=='chill';
- if(cls==='ok')return {mood:'happy',text:pic?`Dale nomás, ${money(cost)} todavía aguanta. Pero no te emociones.`:`Cabe cómodo en tu día y tus metas siguen bien.`};
- if(cls==='warn')return {mood:'worried',text:pic?`Mmmm, ya se siente ajustado. ¿De verdad lo necesitas o es puro antojo?`:`Supera tu límite de hoy, aunque el mes aún lo absorbe.`};
- return {mood:'alert',text:pic?`Baja de tu nube, mano. ${delay&&topG?`Eso te atrasa ${topG.name} ${delay} ${delay===1?'día':'días'}.`:'Te deja en rojo.'}`:`Excede tu margen diario${delay&&topG?` y retrasa ${topG.name} unos ${delay} ${delay===1?'día':'días'}`:''}.`};
-}
+function toggleVzMini(){_vzMini=!_vzMini;renderVz()}
+function nextVz(){vzIdx++;if(vzIdx%2===0){const opts=VZ_POS.filter(p=>p!==_vzPos);_vzPos=pick(opts)}renderVz()}
+async function shareVz(){const txt=`Vizcacha en Quipu me dijo: "${vzLast.replace(/<[^>]+>/g,'')}"`;try{if(Native){const SH=plug('Share');if(SH){await SH.share({title:'Vizcacha · Quipu',text:txt,dialogTitle:'Compartir frase'});return}}if(navigator.share){await navigator.share({title:'Vizcacha · Quipu',text:txt});return}if(navigator.clipboard){await navigator.clipboard.writeText(txt);toast('Frase copiada para pegar')}}catch(e){}}
+function vzBuyText(cls,cost,topG,delay){const pic=P().vzMode!=='chill',w=vzWho();if(cls==='ok')return {mood:'happy',text:pic?`Dale nomás, ${money(cost)} aguanta. Igual no te alucines, ${w}.`:`Cabe cómodo en tu día y tus metas siguen bien.`};if(cls==='warn')return {mood:'worried',text:pic?`Mmm, ya huele a excusa barata. ¿Lo necesitas o es pura huevonada, ${w}?`:`Supera tu límite de hoy, aunque el mes aún lo absorbe.`};return {mood:'alert',text:pic?`Baja de tu nube, ${w}. ${delay&&topG?`Eso caga "${esc(topG.name)}" por ${delay} ${delay===1?'día':'días'}.`:'Te deja en la mierda.'}`:`Excede tu margen diario${delay&&topG?` y retrasa ${esc(topG.name)} unos ${delay} ${delay===1?'día':'días'}`:''}.`}}
 
 function goalDaily(g){if(!g||!g.deadline||g.completedAt||g.saved>=g.target)return 0;const rem=Math.max(0,g.target-g.saved),left=Math.max(1,daysBetween(ymd(),g.deadline));return r2(Math.max(0.01,rem/left))}
 function goalDoneToday(g){const t=ymd();return (g.logs||[]).some(l=>l.date===t&&l.amount>0&&l.kind!=='sync')}
@@ -497,7 +514,7 @@ async function toggleNotif(k,el){const on=el.checked;if(on&&LN){if(!(await askPe
 function setTime(v){if(!/^\d\d:\d\d$/.test(v))return;setPref('time',v);scheduleNotifs();toast('Recordatorio a las '+fmtTime(v))}
 async function testNotif(){try{if(!(await askPerm())){toast('Activa las notificaciones en ajustes del teléfono');return}await chan();await LN.schedule({notifications:[{id:9000,title:'Quipu',body:'Así se verán tus recordatorios.',schedule:{at:new Date(Date.now()+4000),allowWhileIdle:true},channelId:'quipu'}]});toast('Te llegará en unos segundos')}catch(e){toast('No se pudo programar')}}
 async function chan(){try{await LN.createChannel({id:'quipu',name:'Recordatorios de Quipu',description:'Recordatorios y avisos',importance:4,visibility:1,vibration:true})}catch(e){}}
-const REMS=['¿Algún gasto de hoy sin anotar? Toma 10 segundos.','Vizcacha pregunta si hoy sí anotaste o te haces el loco.','Cierra el día con las cuentas claras.','¿Compraste algo hoy? Anótalo antes de que se te olvide.','Mantén tu racha: anota algo hoy.'];
+const REMS=['¿Gasto escondido hoy? Suelta la verdad, toma 10 segundos.','Vizcacha pregunta si hoy anotaste o te haces el loco.','Anota tu día antes de que desaparezca la plata y no sepas dónde.','¿Compraste algo hoy? Confiesa antes de perder la racha.','Cuadra tus cuentas hoy, mano. No me obligues a juzgarte.'];
 let _sn=null;function scheduleNotifs(){clearTimeout(_sn);_sn=setTimeout(doSchedule,800)}
 async function doSchedule(){if(!LN||!data.setup)return;try{const pend=await LN.getPending(),ids=((pend&&pend.notifications)||[]).filter(n=>n.id!==9000).map(n=>({id:n.id}));if(ids.length)await LN.cancel({notifications:ids});const pr=P();if(!pr.remind&&!pr.fixedAlert&&!pr.goalAlert)return;const pm=await LN.checkPermissions();if(!pm||pm.display!=='granted')return;await chan();const list=[],now=Date.now()+30000,[hh,mm]=pr.time.split(':').map(Number),logged=loggedDays(),nm=(data.name||'').trim().split(' ')[0],si=streakInfo(),ctx=financeContext(),pendingGoal=ctx.plannedGoals.find(g=>g.mode!=='auto'&&!goalDoneToday(g));if(pr.remind||pr.goalAlert)for(let i=0;i<21;i++){const d=new Date();d.setDate(d.getDate()+i);d.setHours(hh,mm,0,0);if(d.getTime()<=now)continue;if(i===0&&logged.has(ymd(d))&&!(pr.goalAlert&&pendingGoal))continue;const sun=d.getDay()===0,idx=Math.floor(d.getTime()/864e5);let title=idx%2&&nm?'Hola, '+nm:'Vizcacha · Quipu',body=REMS[idx%REMS.length];if(i===0&&pr.goalAlert&&pendingGoal)body=`Hoy toca apartar ${money(goalDaily(pendingGoal))} para ${pendingGoal.name}.`;else if(sun){title='Cierre de semana';body='Revisa cómo te fue esta semana en Quipu.'}else if(i===0&&si.count>=2)body=`Tu racha de ${si.count} días está en juego: anota algo hoy.`;list.push({id:1000+i,title,body,schedule:{at:d,allowWhileIdle:true},channelId:'quipu'})}if(pr.fixedAlert){const cur=ym();data.recurring.forEach((r,ri)=>{[cur,addMonths(cur,1)].forEach((k,j)=>{if(r.last>=k)return;const due=dateObj(k+'-'+pad(Math.min(r.day,daysIn(k))));const at=new Date(due.getFullYear(),due.getMonth(),due.getDate()-1,9,0,0);if(at.getTime()<=now||at.getTime()>now+30*864e5)return;list.push({id:2000+ri*2+j,title:'Quipu',body:`Mañana se registra ${r.description}: ${r.type==='income'?'+':''}${money(r.amount)}`,schedule:{at,allowWhileIdle:true},channelId:'quipu'})})})}if(list.length)await LN.schedule({notifications:list})}catch(e){}}
 $('brand').innerHTML='QUIPU'.split('').map((c,i)=>`<span style="animation-delay:${i*80}ms">${c}</span>`).join('');
