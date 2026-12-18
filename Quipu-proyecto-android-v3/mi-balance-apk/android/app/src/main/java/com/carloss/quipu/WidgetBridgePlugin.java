@@ -3,6 +3,7 @@ package com.carloss.quipu;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.view.Window;
 import androidx.core.view.WindowCompat;
@@ -45,6 +46,43 @@ public class WidgetBridgePlugin extends Plugin {
         JSObject ret = new JSObject();
         ret.put("action", action);
         call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void openApp(PluginCall call) {
+        String bank = call.getString("bank", "");
+        String pkg = resolveBankPackage(bank);
+        JSObject ret = new JSObject();
+        if (pkg == null) {
+            ret.put("opened", false);
+            ret.put("reason", "unknown_bank");
+            call.resolve(ret);
+            return;
+        }
+        try {
+            Context ctx = getContext();
+            PackageManager pm = ctx.getPackageManager();
+            Intent launch = pm.getLaunchIntentForPackage(pkg);
+            if (launch != null) {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(launch);
+                ret.put("opened", true);
+            } else {
+                ret.put("opened", false);
+                ret.put("reason", "not_installed");
+            }
+        } catch (Exception e) {
+            ret.put("opened", false);
+            ret.put("reason", "error");
+        }
+        call.resolve(ret);
+    }
+
+    private String resolveBankPackage(String bank) {
+        if ("bcp".equals(bank)) return "com.bcp.bank.bcp";
+        if ("interbank".equals(bank)) return "pe.com.interbank.mobilebanking";
+        if ("yape".equals(bank)) return "com.bcp.innovacxion.yapeapp";
+        return null;
     }
 
     @PluginMethod
